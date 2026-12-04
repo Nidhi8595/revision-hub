@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Agent Memory Interview Revision</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#18212f;--quiet:#5b6678;--line:#d8dde6;--blue:#2563c9;--soft:#e8f0fc;--green:#177245;--greenbg:#e5f4ea;--red:#b3261e;--redbg:#fbeaea;--gold:#8a5a00;--goldbg:#fdf3dc;--code:#10192a;--codeink:#e6edf7}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--card:#19202b;--ink:#e8edf5;--quiet:#a2adbf;--line:#303a4a;--blue:#7fb0ff;--soft:#1d2d49;--green:#7ddba5;--greenbg:#15301f;--red:#ff9c94;--redbg:#3a1d1c;--gold:#f4cd78;--goldbg:#332a14;--code:#0b1019}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header,main{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding-top:24px}
+h1{margin:0 0 4px;font-size:1.65rem}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1.02rem;margin:18px 0 8px}
+p{margin:8px 0}.quiet{color:var(--quiet);font-size:.92rem}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:900px;margin:0 auto;z-index:2}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer}
+button:hover{border-color:var(--blue)}button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+button.on{background:var(--soft);border-color:var(--blue);font-weight:600}
+nav button{white-space:nowrap}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.take{background:var(--goldbg);border-left:5px solid var(--gold);border-radius:8px;padding:12px 16px;margin:14px 0}.take b{color:var(--gold)}.take ul{margin:6px 0 0;padding-left:20px}
+svg{width:100%;height:auto;display:block}
+svg rect{fill:var(--card);stroke:var(--line);stroke-width:1.5;transition:.2s}svg text{fill:var(--ink);font-size:14px}svg path{stroke:var(--quiet);stroke-width:1.4;fill:none}
+svg g.lit rect{fill:var(--soft);stroke:var(--blue);stroke-width:3}
+table{width:100%;border-collapse:collapse;font-size:.93rem}td,th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+pre{background:var(--code);color:var(--codeink);border-radius:10px;padding:8px 0;overflow-x:auto;margin:8px 0;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre button{display:block;width:100%;min-width:max-content;text-align:left;background:none;border:0;border-radius:0;color:inherit;font:inherit;white-space:pre;padding:3px 14px}
+pre button:hover,pre button.on{background:#25406b;color:#fff}
+.explain{background:var(--soft);border-radius:8px;padding:12px;min-height:52px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+.box{border:1px dashed var(--line);border-radius:10px;padding:10px;min-height:130px;font-size:.92rem;overflow-wrap:anywhere}
+.msg{padding:6px 10px;border-radius:8px;margin:6px 0;background:var(--bg)}.msg.me{background:var(--soft)}
+.flip{width:100%;min-height:190px;font-size:1.15rem;padding:24px;border-radius:14px}
+.opt{display:block;width:100%;text-align:left;margin:7px 0}.opt.good{background:var(--greenbg);border-color:var(--green)}.opt.bad{background:var(--redbg);border-color:var(--red)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+textarea{width:100%;min-height:90px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.timer{font-size:2.2rem;font-weight:700;font-variant-numeric:tabular-nums}
+footer{max-width:900px;margin:0 auto;padding:10px 16px 40px}
+</style>
+</head>
+<body>
+<header>
+<h1>My Agent Memory Interview Revision</h1>
+<p>Lakebase, LangGraph and Databricks Apps, in my own simple words.</p>
+<div class="bar"><i id="pbar"></i></div>
+<div class="quiet" id="ptext"></div>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section id="s0">
+<div class="card"><h2>The one idea</h2>
+<p><b>The model forgets. So I save memory outside the model, and load it back at the right time.</b></p>
+<p class="quiet">Press the buttons to follow one message through my app. This is a concept drawing.</p>
+<svg viewBox="0 0 760 360" role="img" aria-label="User, app, agent, model, checkpointer, store, Lakebase and MLflow">
+<path d="M170 60H290M470 60H590M380 90V140M470 170H590M330 200L200 245M430 200L560 245M200 295V320M560 295V320"/>
+<g id="n-user"><rect x="20" y="30" width="150" height="60" rx="9"/><text x="95" y="65" text-anchor="middle">User</text></g>
+<g id="n-app"><rect x="290" y="30" width="180" height="60" rx="9"/><text x="380" y="65" text-anchor="middle">Databricks App</text></g>
+<g id="n-ml"><rect x="590" y="30" width="150" height="60" rx="9"/><text x="665" y="65" text-anchor="middle">MLflow trace</text></g><g id="n-agent"><rect x="290" y="140" width="180" height="60" rx="9"/><text x="380" y="175" text-anchor="middle">LangGraph agent</text></g>
+<g id="n-llm"><rect x="590" y="140" width="150" height="60" rx="9"/><text x="665" y="175" text-anchor="middle">Chat model</text></g>
+<g id="n-cp"><rect x="80" y="245" width="240" height="50" rx="9"/><text x="200" y="275" text-anchor="middle">Checkpointer (thread_id)</text></g>
+<g id="n-st"><rect x="440" y="245" width="240" height="50" rx="9"/><text x="560" y="275" text-anchor="middle">Store (user_id)</text></g>
+<g id="n-lb"><rect x="80" y="320" width="600" height="34" rx="9"/><text x="380" y="342" text-anchor="middle">Lakebase Postgres</text></g>
+</svg>
+<div class="row"><button id="prev">Back</button><button id="next">Next step</button><b id="stepno"></b></div>
+<p class="explain" id="steptext" aria-live="polite"></p>
+</div>
+<div class="card"><h2>Two memories</h2><div class="scroll"><table>
+<tr><th></th><th>Short-term</th><th>Long-term</th></tr>
+<tr><td>Remembers</td><td>This conversation</td><td>Facts about this user</td></tr>
+<tr><td>Key</td><td><code>thread_id</code></td><td>namespace <code>("users", user_id)</code></td></tr>
+<tr><td>Class</td><td><code>CheckpointSaver</code></td><td><code>DatabricksStore</code></td></tr>
+<tr><td>Saved by</td><td>LangGraph, automatically after each step</td><td>My tool, when the model calls it</td></tr>
+<tr><td>Read by</td><td>Loading the thread state</td><td>Searching, by meaning with embeddings</td></tr>
+</table></div></div>
+<div class="take"><b>Key takeaways</b><ul><li>Context window is what the model sees now. Memory is what my system keeps.</li><li>Checkpointer is for the chat. Store is for the person.</li></ul></div>
+</section>
+
+<section id="s1">
+<div class="card"><h2>Memory playground</h2>
+<p class="quiet">A pretend agent that follows the same rules. No real model or database is called.</p>
+<div class="row"><span>User:</span><button id="uA">Alex</button><button id="uB">Sam</button><button id="newchat">New chat</button><label><input type="checkbox" id="fixed" checked> Fixed memory keys</label></div>
+<h3>Say something</h3>
+<div class="row" id="says"></div>
+<div class="two"><div><h3>Short-term: this thread</h3><div class="box" id="thread"></div></div><div><h3>Long-term: this user's store</h3><div class="box" id="store"></div></div></div>
+<h3>Trace</h3><div class="explain" id="trace" aria-live="polite">Send a message to see the steps.</div>
+<h3>Try these</h3>
+<ol><li>Save $195, click New chat, ask for the budget.</li><li>Switch to Sam and ask for the budget.</li><li>Untick fixed keys, reset, save $195 then $250, and ask. This is the bug I hit.</li></ol>
+<button id="reset">Reset playground</button>
+</div>
+<div class="take"><b>Key takeaways</b><ul><li>New chat clears short-term context, not long-term facts.</li><li>A fixed key lets the new value replace the old one.</li></ul></div>
+</section>
+
+<section id="s2">
+<div class="card"><h2>Key syntax</h2><p class="quiet">Tap a line to see what it means. The snippets are shortened.</p><div id="code"></div><p class="explain" id="codex" aria-live="polite">Tap any line.</p></div>
+<div class="take"><b>Key takeaway</b><ul><li><code>compile(checkpointer=..., store=...)</code> is the line that plugs in both memories.</li></ul></div>
+</section>
+
+<section id="s3">
+<div class="card"><h2>Flashcards</h2><p class="quiet" id="fcount"></p>
+<button class="flip" id="flip" aria-live="polite"></button>
+<div class="row" style="margin-top:10px"><button id="again">Practise again</button><button id="know">I know this</button><button id="freset">Restart cards</button></div></div>
+<div class="take"><b>Key takeaway</b><ul><li>I say the answer aloud before I flip.</li></ul></div>
+</section>
+
+<section id="s4">
+<div class="card"><h2>Quiz</h2><p class="quiet" id="qcount"></p><div id="quiz" aria-live="polite"></div></div>
+<div class="take"><b>Key takeaway</b><ul><li>For each wrong answer, I explain the right one in my own words.</li></ul></div>
+</section>
+
+<section id="s5">
+<div class="card"><h2>Fix the bug</h2><p>Guess the cause, then open the answer.</p><div id="bugs"></div></div>
+<div class="take"><b>Key takeaways</b><ul><li>My order: what I tried, what happened, why, smallest fix, verify.</li><li>A nice answer can hide a wrong memory write. I read the trace.</li></ul></div>
+</section>
+
+<section id="s6">
+<div class="card"><h2>60-second pitch</h2>
+<div class="row"><span class="timer" id="clock">60</span><button id="start">Start timer</button><button id="show">Show my sample</button></div>
+<textarea id="notes" aria-label="My pitch notes" placeholder="I can type my own pitch notes here"></textarea>
+<p class="explain" id="pitch" hidden>"A language model is stateless, so I built an agent with two kinds of memory in Lakebase. A LangGraph checkpointer keeps each conversation by thread ID. A DatabricksStore keeps user facts, which the agent saves and searches through tools. I deployed it as a Databricks App, which runs as its own service principal, so I granted that role access to the memory tables. I checked recall with MLflow traces. I also found a bug where an old and a new budget both appeared, and fixed it with fixed memory keys. Next, I would test isolation with a second user."</p>
+</div>
+<h3>Questions an interviewer may ask</h3><div id="qa"></div>
+<div class="take"><b>Be honest about the limits</b><ul><li>This is a learning project on Free Edition, not production.</li><li>I have not tested a second user in the app.</li><li>I used Streamlit. The course used FastAPI with async memory classes.</li><li>I did not build Unity Catalog function tools or the capstone.</li></ul></div>
+</section>
+</main>
+<footer class="quiet">Release labels such as Beta and legacy reflect the Databricks docs I checked in December 2026. I check them again before an interview.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+let saved={};try{saved=JSON.parse(localStorage.getItem('memrev')||'{}')||{}}catch(e){}
+const seen=new Set(saved.seen||[]),known=new Set(saved.known||[]);let best=saved.best||0;
+function keep(){try{localStorage.setItem('memrev',JSON.stringify({seen:[...seen],known:[...known],best,notes:$('notes').value}))}catch(e){}}
+
+/* tabs */
+const tabs=['Architecture','Playground','Syntax','Flashcards','Quiz','Bugs','Interview'];
+function open_(i){tabs.forEach((t,j)=>{$('s'+j).classList.toggle('on',i===j);$('nav').children[j].classList.toggle('on',i===j)});seen.add(i);progress();keep()}
+tabs.forEach((t,i)=>{const b=el('button',t);b.onclick=()=>open_(i);$('nav').append(b)});
+
+/* walkthrough */
+const steps=[
+[['user','app'],'I send a message. The app reads who I am from the signed-in header and sets user_id and thread_id.'],
+[['app','agent','cp','lb'],'The checkpointer loads the earlier state of this thread from Lakebase.'],
+[['agent','llm'],'The agent sends the messages and tool list to the chat model.'],
+[['agent','st','lb'],'If the model asks for recall_memories, my tool searches this user\'s facts in the store.'],
+[['agent','llm'],'The tool result goes back to the model, which writes the answer.'],
+[['agent','st','lb'],'If I stated a new or changed fact, the model can call save_memory. This can happen in the loop before the final answer.'],
+[['cp','lb','app','user'],'The checkpointer has saved the state after the graph steps, and I get my answer.'],
+[['ml','app','agent'],'MLflow has recorded the model and tool calls as a trace. This is my proof.']];
+let s=0;
+function step(){document.querySelectorAll('svg g').forEach(g=>g.classList.toggle('lit',steps[s][0].includes(g.id.slice(2))));$('steptext').textContent=steps[s][1];$('stepno').textContent='Step '+(s+1)+' of '+steps.length}
+$('next').onclick=()=>{s=(s+1)%steps.length;step()};$('prev').onclick=()=>{s=(s+steps.length-1)%steps.length;step()};
+
+/* playground */
+let user='Alex',threads,stores,n;
+function reset(){threads={Alex:[],Sam:[]};stores={Alex:{},Sam:{}};n={Alex:1,Sam:1};$('trace').textContent='Send a message to see the steps.';draw()}
+function draw(){
+$('uA').classList.toggle('on',user==='Alex');$('uB').classList.toggle('on',user==='Sam');
+const t=$('thread');t.replaceChildren(el('div','Thread '+user.toLowerCase()+'-'+n[user],'quiet'));
+threads[user].forEach(m=>t.append(el('div',m[1],'msg'+(m[0]==='me'?' me':''))));
+const st=$('store');st.replaceChildren(el('div','("users", "'+user.toLowerCase()+'")','quiet'));
+const e=Object.entries(stores[user]);if(!e.length)st.append(el('div','Empty'));e.forEach(([k,v])=>st.append(el('div',k+': '+v,'msg')))}
+function send(text,kind,val){
+const th=threads[user],mem=stores[user];let reply,tr;
+if(kind==='save'){const key=$('fixed').checked?'nightly_budget':(Object.keys(mem).length?'total_budget_'+Object.keys(mem).length:'budget');mem[key]=val;reply='Noted. I saved '+val+'.';tr='agent → save_memory("'+key+'") → agent → END'}
+else if(kind==='ask'){const v=[...new Set(Object.values(mem))];reply=v.length?(v.length>1?'I found conflicting budgets: '+v.join(' and ')+'.':'Your budget is '+v[0]+' per night.'):'I have no saved budget for you.';tr='agent → recall_memories → agent → END'}
+else{const prev=th.filter(m=>m[0]==='me').pop();reply=prev?'You just said: "'+prev[1]+'"':'This is a new chat, so I have nothing earlier.';tr='checkpointer loads thread → agent → END (no tool needed)'}
+th.push(['me',text],['bot',reply]);$('trace').textContent=tr;draw()}
+[['My budget is $195','save','$195'],['My budget is now $250','save','$250'],['What is my budget?','ask'],['What did I just say?','last']].forEach(a=>{const b=el('button',a[0]);b.onclick=()=>send(...a);$('says').append(b)});
+$('uA').onclick=()=>{user='Alex';draw()};$('uB').onclick=()=>{user='Sam';draw()};
+$('newchat').onclick=()=>{threads[user]=[];n[user]++;$('trace').textContent='New thread_id. Same user_id.';draw()};
+$('reset').onclick=reset;
+
+/* syntax */
+const code=[
+['Set up the tables',[['with CheckpointSaver(project=PROJECT, branch=BRANCH) as cp:','Opens the Lakebase connection for short-term memory and closes it afterwards. PROJECT is the project ID.'],['    cp.setup()','Creates the checkpoint tables. Safe to run again.'],['store = DatabricksStore(project=PROJECT, branch=BRANCH,','The long-term memory object.'],['    embedding_endpoint=EMBEDDING, embedding_dims=1024)','Turns text into 1024 numbers for search by meaning. The size must match the model.'],['store.setup()','Creates the store tables.']]],
+['Memory tool',[['@tool','Lets the model ask for this function.'],['def save_memory(key, value, config: RunnableConfig,','config is filled in by the framework. It carries user_id.'],['    store: Annotated[BaseStore, InjectedStore]):','LangGraph injects the store. The model never sees it.'],['    ns = ("users", config["configurable"]["user_id"])','The namespace: a separate folder for each user. Separation, not a security lock.'],['    store.put(ns, key, {"content": value})','Creates the fact, or replaces it if the key already exists.']]],
+['Graph and run',[['model = llm.bind_tools(tools)','Tells the model which tools exist.'],['builder = StateGraph(MessagesState)','A graph whose state is a growing list of messages.'],['builder.add_conditional_edges("agent", tools_condition)','If the model asked for a tool, run it. Otherwise end.'],['builder.add_edge("tools", "agent")','After a tool, go back to the model.'],['graph = builder.compile(checkpointer=cp, store=store)','Plugs in both memories.'],['graph.invoke(msg, {"configurable": {"thread_id": t, "user_id": u}})','Runs one turn for this conversation and this user.']]]];
+code.forEach(([title,lines])=>{const p=el('pre');lines.forEach(([l,x])=>{const b=el('button',l);b.onclick=()=>{document.querySelectorAll('pre button').forEach(q=>q.classList.remove('on'));b.classList.add('on');$('codex').textContent=x;$('codex').scrollIntoView({block:'nearest'})};p.append(b)});$('code').append(el('h3',title),p)});
+
+/* flashcards */
+const cards=[
+['Why does a model forget?','Each call is separate. It only sees what is sent in that request.'],
+['What is a checkpointer?','It saves graph state for a thread, so a conversation can continue.'],
+['What is a store?','Long-term memory across threads, organised by namespace and key.'],
+['thread_id vs user_id?','thread_id picks the conversation. user_id picks whose facts.'],
+['Why not one big system prompt?','It grows, costs more and mixes rules with user facts.'],
+['What does InjectedStore do?','Passes the store into a tool without showing it to the model.'],
+['Why did my app need grants?','It runs as its own service principal, and my notebook had created the tables.'],
+['Where did I get the user in the app?','From the signed-in user header, then hashed because namespace labels cannot contain dots.'],
+['How do I prove recall?','A new thread, a correct answer and a recall_memories call in the trace.'],
+['What did fixed keys solve?','A new value overwrites the old one under the same topic.'],
+['Status of self-managed memory?','The docs call it legacy. Managed memory and sessions are recommended for new agents; managed memory is Beta.'],
+['What is a Guidelines scorer?','An LLM judge that checks outputs against a rule written in plain language.']];
+let queue=[],back=false;
+function fill(){queue=cards.map((c,i)=>i).filter(i=>!known.has(i))}
+function card(){back=false;const b=$('flip');if(!queue.length){b.textContent='All cards known. Well done.'}else b.textContent=cards[queue[0]][0]+'  (tap to flip)';$('fcount').textContent=known.size+' of '+cards.length+' known'}
+$('flip').onclick=()=>{if(!queue.length)return;back=!back;$('flip').textContent=cards[queue[0]][back?1:0]};
+$('again').onclick=()=>{if(queue.length){queue.push(queue.shift());card()}};
+$('know').onclick=()=>{if(queue.length){known.add(queue.shift());card();progress();keep()}};
+$('freset').onclick=()=>{known.clear();fill();card();progress();keep()};
+
+/* quiz: first option is correct, shuffled on screen */
+const quiz=[
+['I open a new chat. What still works?',['Long-term facts for the same user_id','The earlier messages of the old thread','Nothing at all'],'A new thread has no history, but the store is keyed by user.'],
+['A follow-up in the same chat forgets. What do I check first?',['The same thread_id is reused','The embedding size','The app colour'],'Short-term memory is loaded by thread_id.'],
+['Who saves long-term memory in my build?',['The model asks for a tool, and my code writes it','The checkpointer extracts facts by itself','The model keeps it in its weights'],'The store is written through save_memory.'],
+['It works in my notebook but the app gets permission denied. Why?',['The app has a different identity','The model forgot','The thread is too long'],'Grant the app service principal what it needs.'],
+['Old and new budget both appear. Best fix from my project?',['Use a fixed key for that topic','Use a bigger model only','Open a new chat'],'Same key means the value is replaced.'],
+['Is user_id in a namespace a security boundary by itself?',['No, it separates data but does not control access','Yes, always','Only on Mondays'],'My app role can read all rows in those tables.'],
+['ENDPOINT_NOT_FOUND means?',['No endpoint with that name was found in my workspace','The table is empty','The password is wrong'],'List the endpoints and copy an exact name.'],
+['What proves that long-term memory was used?',['A recall_memories call returning the fact in the trace','A confident tone','A fast reply'],'Traces show what happened.']];
+let qi=0,score=0;
+function ask(){const box=$('quiz');box.replaceChildren();
+if(qi>=quiz.length){best=Math.max(best,score);$('qcount').textContent='Finished';box.append(el('h3','Score: '+score+' / '+quiz.length+'   Best: '+best));const r=el('button','Try again');r.onclick=()=>{qi=0;score=0;ask()};box.append(r);progress();keep();return}
+const [q,o,why]=quiz[qi];$('qcount').textContent='Question '+(qi+1)+' of '+quiz.length+' · score '+score;box.append(el('h3',q));
+o.map((t,i)=>[t,i]).sort(()=>Math.random()-.5).forEach(([t,i])=>{const b=el('button',t,'opt');b.dataset.ok=i===0?'1':'';b.onclick=()=>{box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok)x.classList.add('good')});if(i===0)score++;else b.classList.add('bad');const nx=el('button',qi===quiz.length-1?'See score':'Next question');nx.onclick=()=>{qi++;ask()};box.append(el('p',(i===0?'Correct. ':'Not quite. ')+why,'explain'),nx)};box.append(b)})}
+
+/* bugs and interview */
+function list(id,items){items.forEach(([q,a])=>{const d=el('details');d.append(el('summary',q),el('p',a));$(id).append(d)})}
+list('bugs',[
+['404 ENDPOINT_NOT_FOUND on my first model call','The course model was not in my workspace. I listed serving endpoints, used a Llama chat model, reran the settings cell and tested tool calling.'],
+['NameError: name mlflow is not defined','Most likely the notebook session had reset. Old output stayed, variables did not. I rerun cells from the top.'],
+['No Serving endpoint option in app resources','In my screen it sat under the Model menu item.'],
+['The model saved a fact when I only asked a question','A prompt guides but does not guarantee. Rules that matter belong in code, and I check traces.'],
+['The app showed 195 and 250 together','The facts were likely under different keys. I limited the keys with Literal, so a new value replaces the old one, and cleaned old rows.'],
+['Dollar amounts turned into strange slanted text','Streamlit treated text between $ signs as maths. I escape the $ sign.']]);
+list('qa',[
+['How is short-term different from RAG?','Short-term memory restores this conversation. RAG retrieves knowledge from documents or data for the question.'],
+['Why Lakebase for memory?','It is managed Postgres inside Databricks. State survives app restarts, can be queried with SQL, and uses Databricks identities.'],
+['How would you secure user memory?','Take identity from trusted app context, never from model output. Scope every read and write by it, grant least privilege, check thread ownership and test with a second user. For strict isolation, use stronger database or store boundaries.'],
+['How would you test memory?','Follow-up in the same thread, recall in a new thread, changed fact, a second user, trace checks and scorers.'],
+['What would you improve for production?','Open connection pools once at startup, test isolation, add forgetting and retention rules, monitor quality and evaluate managed memory.'],
+['What happens if Lakebase scales to zero?','Idle compute is suspended. On wake, connections and session context start fresh, so the app should reconnect and allow for a slower first request.'],
+['Self-managed or managed memory?','The docs call self-managed legacy and recommend managed for new agents. Managed memory is Beta. Self-managed still suits direct SQL access or a custom schema.']]);
+
+/* timer and progress */
+let tm=null;
+$('start').onclick=()=>{clearInterval(tm);let left=60;$('clock').textContent=left;tm=setInterval(()=>{$('clock').textContent=--left;if(left<=0){clearInterval(tm);$('clock').textContent="Time"}},1000)};
+$('show').onclick=()=>{$('pitch').hidden=!$('pitch').hidden};
+$('notes').value=saved.notes||'';$('notes').oninput=keep;
+function progress(){const p=Math.round(100*(seen.size/tabs.length*.3+known.size/cards.length*.35+best/quiz.length*.35));$('pbar').style.width=p+'%';$('ptext').textContent='Revision progress: '+p+'%  ·  cards known '+known.size+'/'+cards.length+'  ·  best quiz '+best+'/'+quiz.length}
+
+reset();step();fill();card();ask();open_(0);
+</script>
+</body>
+</html>
